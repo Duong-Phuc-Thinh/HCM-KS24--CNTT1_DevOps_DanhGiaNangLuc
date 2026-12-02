@@ -16,6 +16,9 @@ RUN addgroup -g 1001 -S appgroup \
 
 COPY --from=builder --chown=1001:1001 /workspace/build/libs/shoplite.jar /app/shoplite.jar
 
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 USER 1001:1001
 EXPOSE 8080
 
