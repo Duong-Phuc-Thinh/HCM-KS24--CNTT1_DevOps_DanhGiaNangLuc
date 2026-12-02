@@ -33,6 +33,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
 
+      - name: Prepare gradlew
+        working-directory: app
+        run: sed -i 's/\r$//' gradlew && chmod +x gradlew
+
       - name: Run tests
         working-directory: app
         run: ./gradlew test --no-daemon
@@ -46,3 +50,4 @@ jobs:
         with:
           name: shoplite-build
           path: app/build/libs/shoplite.jar
+          if-no-files-found: error

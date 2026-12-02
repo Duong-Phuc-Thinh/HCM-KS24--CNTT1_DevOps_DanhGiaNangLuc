@@ -16,7 +16,7 @@ RUN addgroup -g 1001 -S appgroup \
 
 COPY --from=builder --chown=1001:1001 /workspace/build/libs/shoplite.jar /app/shoplite.jar
 
-USER 1001
+USER 1001:1001
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "/app/shoplite.jar"]
